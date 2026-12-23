@@ -70,18 +70,12 @@ const budgetProgress = $("budgetProgress");
 const budgetMessage = $("budgetMessage");
 const budgetPercent = $("budgetPercent");
 
-
-// ======================================
 // DATA STORAGE
-// ======================================
 
 let transactions = [];
 let budgets = {};
 
-
-// ======================================
 // HELPER FUNCTIONS
-// ======================================
 
 const money = value =>
     `¥${Number(value || 0).toFixed(2)}`;
@@ -114,9 +108,7 @@ const escapeHTML = value => {
 
 };
 
-// ======================================
 // SAVE DATA TO SUPABASE
-// ======================================
 
 async function saveTransactions() {
 
@@ -181,9 +173,7 @@ async function saveBudgets() {
     }
 }
 
-// ======================================
 // LOAD USER DATA FROM SUPABASE
-// ======================================
 
 async function loadUserData() {
 
@@ -233,9 +223,7 @@ async function loadUserData() {
     refreshDashboard();
 }
 
-// ======================================
 // AUTHENTICATION
-// ======================================
 
 function showAuthMessage(message, isError = false) {
     authMessage.textContent = message;
@@ -386,9 +374,7 @@ async function initializeAuthentication() {
     }
 }
 
-// ======================================
 // UPDATE DASHBOARD SUMMARY
-// ======================================
 
 function updateDashboard() {
 
@@ -410,10 +396,7 @@ function updateDashboard() {
 
 }
 
-
-// ======================================
 // MONTHLY OVERVIEW
-// ======================================
 
 function updateMonthlyOverview() {
 
@@ -444,10 +427,7 @@ function updateMonthlyOverview() {
 
 }
 
-
-// ======================================
 // MONTHLY REPORT
-// ======================================
 
 function updateMonthlyReport() {
 
@@ -476,10 +456,7 @@ reportMonth.value = new Date().toISOString().slice(0, 7);
 
 reportMonth.addEventListener("change", updateMonthlyReport);
 
-
-// ======================================
 // YEARLY FINANCIAL OVERVIEW
-// ======================================
 
 const reportYear = document.getElementById("reportYear");
 
@@ -672,10 +649,7 @@ reportYear.addEventListener("change", updateYearlyReport);
 
 updateYearlyReport();
 
-
-// ======================================
 // DISPLAY TRANSACTIONS
-// ======================================
 
 function displayTransactions() {
 
@@ -815,10 +789,7 @@ function displayTransactions() {
 
 }
 
-
-// ======================================
 // SPENDING ANALYSIS
-// ======================================
 
 function updateCategoryAnalysis() {
 
@@ -936,10 +907,7 @@ function updateCategoryAnalysis() {
 
 }
 
-
-// ======================================
 // MONTHLY BUDGET TRACKER
-// ======================================
 
 function updateBudgetTracker() {
 
@@ -1018,10 +986,7 @@ function updateBudgetTracker() {
 
 }
 
-
-// ======================================
 // REFRESH ALL DASHBOARD SECTIONS
-// ======================================
 
 function refreshDashboard() {
 
@@ -1042,10 +1007,7 @@ function refreshDashboard() {
 
 }
 
-
-// ======================================
 // ADD TRANSACTION
-// ======================================
 
 transactionForm.addEventListener("submit", async event => {
 
@@ -1102,10 +1064,7 @@ transactionForm.addEventListener("submit", async event => {
 
 }); 
 
-
-// ======================================
 // CUSTOM MODAL - EDIT & DELETE
-// ======================================
 
 // Create modal container
 const modalContainer = document.createElement("div");
@@ -1136,10 +1095,7 @@ modalContainer.addEventListener("click", event => {
     }
 });
 
-
-// ======================================
 // EDIT AND DELETE TRANSACTIONS
-// ======================================
 
 transactionList.addEventListener("click", event => {
 
@@ -1401,10 +1357,7 @@ $("editTransactionForm").addEventListener("submit", async event => {
     }
 });
 
-
-// ======================================
 // SEARCH AND FILTER
-// ======================================
 
 searchInput.addEventListener(
     "input",
@@ -1429,10 +1382,7 @@ filterMonth.addEventListener(
     displayTransactions
 );
 
-
-// ======================================
 // MONTH SELECTOR
-// ======================================
 
 overviewMonth.addEventListener("change", () => {
 
@@ -1444,10 +1394,7 @@ overviewMonth.addEventListener("change", () => {
 
 });
 
-
-// ======================================
 // SET MONTHLY BUDGET
-// ======================================
 
 budgetForm.addEventListener("submit", async event => {
 
@@ -1492,10 +1439,7 @@ budgetForm.addEventListener("submit", async event => {
 
 });
 
-
-// ======================================
 // INITIALIZE WEBSITE
-// ======================================
 
 overviewMonth.value = monthNow();
 
@@ -1985,10 +1929,7 @@ document.addEventListener("click", event => {
 
 });
 
-
-// ======================================
 // CUSTOM AMOUNT CONTROL
-// ======================================
 
 function initializeAmountControls() {
 
@@ -2046,9 +1987,7 @@ function initializeAmountControls() {
 initializeCustomSelects();
 initializeAmountControls();
 
-// ======================================
 // MONTHLY REPORT NAVIGATION
-// ======================================
 
 const dashboardNav = document.getElementById("dashboardNav");
 const monthlyReportNav = document.getElementById("monthlyReportNav");
@@ -2077,8 +2016,6 @@ if (
     });
 }
 
-// ======================================
 // START APPLICATION
-// ======================================
 
 initializeAuthentication();
