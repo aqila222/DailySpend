@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DailySpend - Expense Tracker</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="container">
+
+    <!-- AUTHENTICATION -->
+    <section id="authSection" class="auth-section">
+
+        <div class="auth-card">
+
+            <div class="auth-brand">✦ DailySpend</div>
+
+            <p class="auth-subtitle">
+                Your little space to manage money ♡
+            </p>
+
+            <div class="auth-tabs">
+                <button type="button" id="loginTab" class="auth-tab active">
+                    Login
+                </button>
+
+                <button type="button" id="signupTab" class="auth-tab">
+                    Sign Up
+                </button>
+            </div>
+
+            <form id="authForm">
+
+                <div class="auth-field">
+                    <label for="authEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="authEmail"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="auth-field">
+                    <label for="authPassword">Password</label>
+                    <input
+                        type="password"
+                        id="authPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        minlength="6"
+                        required
+                    >
+                </div>
+
+                <div class="auth-field" id="confirmPasswordField" hidden>
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Enter your password again"
+                        autocomplete="new-password"
+                        minlength="6"
+                    >
+                </div>
+
+                <button type="submit" id="authSubmit" class="auth-submit">
+                    Login
+                </button>
+
+                <p id="authMessage" class="auth-message"></p>
+
+            </form>
+
+            <p class="auth-footer">
+                Made with ♡ for your everyday little moments
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- MAIN NAVIGATION -->
+<nav class="main-navigation" id="mainNavigation" hidden>
+
+    <button
+        type="button"
+        class="nav-button active"
+        id="dashboardNav"
+    >
+        ◈ Dashboard
+    </button>
+
+    <button
+        type="button"
+        class="nav-button"
+        id="monthlyReportNav"
+    >
+        ▦ Financial Report
+    </button>
+
+</nav>
+
+    <!-- DASHBOARD -->
+    <div id="dashboardSection" hidden>
+
+  <!-- HEADER -->
+<header class="hero">
+
+    <div class="hero-copy">
+        <div class="brand-mark">✦</div>
+
+        <h1>DailySpend<span>✦</span></h1>
+
+        <p>Your personal expense tracker</p>
+
+        <div class="hero-note">
+            A little care for your everyday money ♡
+        </div>
+
+        <div class="account-bar">
+            <span id="userEmail"></span>
+            <button type="button" id="logoutButton">Logout</button>
+        </div>
+    </div>
+
+    <div class="hero-art">
+        <img
+            src="Cute 3D Couple and Cats Cutout.png"
+            alt="Cute 3D chibi couple with two cats"
+        >
+
+        <span class="sparkle sparkle-one">✦</span>
+        <span class="sparkle sparkle-two">♡</span>
+    </div>
+
+</header>
+
+    <!-- SUMMARY -->
+    <section class="summary">
+
+        <article class="summary-card balance-card">
+            <div class="summary-icon">◈</div>
+
+            <div>
+                <h3>Total Balance</h3>
+                <p id="balance">¥0.00</p>
+            </div>
+        </article>
+
+        <article class="summary-card income-card">
+            <div class="summary-icon">↗</div>
+
+            <div>
+                <h3>Total Income</h3>
+                <p id="income">¥0.00</p>
+            </div>
+        </article>
+
+        <article class="summary-card expense-card">
+            <div class="summary-icon">↘</div>
+
+            <div>
+                <h3>Total Expenses</h3>
+                <p id="expense">¥0.00</p>
+            </div>
+        </article>
+
+    </section>
+
+
+    <!-- MONTHLY OVERVIEW AND ANALYSIS -->
+    <div class="top-grid">
+
+        <section class="panel monthly-overview">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="heading-icon">▦</span>
+                    <h2>Monthly Overview</h2>
+                </div>
+
+                <label class="month-control">
+                    ▦
+                    <input type="month" id="overviewMonth">
+                </label>
+
+            </div>
+
+            <div class="monthly-cards">
+
+                <article class="mini-card mini-income">
+                    <span class="mini-icon">↗</span>
+                    <h3>Monthly Income</h3>
+                    <p id="monthlyIncome">¥0.00</p>
+                </article>
+
+                <article class="mini-card mini-expense">
+                    <span class="mini-icon">↘</span>
+                    <h3>Monthly Expenses</h3>
+                    <p id="monthlyExpense">¥0.00</p>
+                </article>
+
+                <article class="mini-card mini-balance">
+                    <span class="mini-icon">⚖</span>
+                    <h3>Monthly Balance</h3>
+                    <p id="monthlyBalance">¥0.00</p>
+                </article>
+
+                <article class="mini-card mini-count">
+                    <span class="mini-icon">▤</span>
+                    <h3>Total Transactions</h3>
+                    <p id="monthlyCount">0</p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SPENDING ANALYSIS -->
+        <section class="panel spending-analysis">
+
+            <div class="section-heading">
+                <div>
+                    <span class="heading-icon">◔</span>
+                    <h2>Spending Analysis</h2>
+                </div>
+            </div>
+
+            <p class="section-subtitle">
+                See where your money goes this month.
+            </p>
+
+            <div id="categoryChart" class="category-chart">
+                <p class="empty-state">
+                    No expense data available.
+                </p>
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- MONTHLY BUDGET -->
+    <section class="panel budget-tracker">
+
+        <div class="section-heading">
+            <div>
+                <span class="heading-icon">◎</span>
+                <h2>Monthly Budget Tracker</h2>
+            </div>
+        </div>
+
+        <p class="section-subtitle">
+            Set your monthly spending limit.
+        </p>
+
+        <form id="budgetForm" class="budget-form">
+
+            <input
+                type="number"
+                id="budgetInput"
+                placeholder="Enter monthly budget (¥)"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <button type="submit" class="primary-button">
+                Set Budget
+            </button>
+
+        </form>
+
+        <div class="budget-details">
+
+            <article class="budget-stat">
+                <span class="stat-icon">◈</span>
+
+                <div>
+                    <h3>Monthly Budget</h3>
+                    <p id="budgetAmount">¥0.00</p>
+                </div>
+            </article>
+
+            <article class="budget-stat spent-stat">
+                <span class="stat-icon">▤</span>
+
+                <div>
+                    <h3>Amount Spent</h3>
+                    <p id="budgetSpent">¥0.00</p>
+                </div>
+            </article>
+
+            <article class="budget-stat remaining-stat">
+                <span class="stat-icon">♡</span>
+
+                <div>
+                    <h3>Remaining Budget</h3>
+                    <p id="budgetRemaining">¥0.00</p>
+                </div>
+            </article>
+
+            <div class="budget-progress-container">
+
+                <div class="progress-caption">
+                    <span id="budgetMessage">
+                        Set your monthly budget to get started.
+                    </span>
+
+                    <strong id="budgetPercent">0%</strong>
+                </div>
+
+                <div class="budget-progress-bar">
+                    <div id="budgetProgress"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADD TRANSACTION -->
+    <div class="bottom-grid">
+
+        <section class="panel transaction-form">
+
+            <div class="section-heading">
+                <div>
+                    <span class="heading-icon">＋</span>
+                    <h2>Add Transaction</h2>
+                </div>
+            </div>
+
+            <form id="transactionForm" class="entry-form">
+
+                <label class="field full-field">
+                    <span>Description</span>
+
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="e.g. Lunch with friends"
+                        required
+                    >
+                </label>
+
+                <label class="field">
+                    <span>Amount (¥)</span>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="0.00"
+                        min="0.01"
+                        step="100"
+                        required
+                    >
+                </label>
+
+                <label class="field">
+                    <span>Type</span>
+
+                    <select id="type">
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span>Category</span>
+
+                    <select id="category">
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Education">Education</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span>Date</span>
+
+                    <input type="date" id="date" required>
+                </label>
+
+                <button type="submit" class="primary-button add-button">
+                    ＋ Add Transaction
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- TRANSACTION HISTORY -->
+        <section class="panel transaction-history">
+
+            <div class="history-heading">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="heading-icon">☷</span>
+                        <h2>Transaction History</h2>
+                    </div>
+                </div>
+
+                <div class="filter-container">
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="⌕ Search transaction..."
+                    >
+
+                    <select id="filterType">
+                        <option value="all">All Types</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+
+                    <select id="filterCategory">
+                        <option value="all">All Categories</option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Education">Education</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <input
+                        type="month"
+                        id="filterMonth"
+                        aria-label="Filter by month"
+                    >
+
+                </div>
+
+            </div>
+
+            <div id="transactionList" class="transaction-list">
+
+                <p class="empty-state">
+                    No transactions yet.
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+    </div> <!-- END DASHBOARD SECTION -->
+
+<!-- MONTHLY REPORT -->
+<section class="monthly-report" id="monthlyReportSection" style="display: none;">
+
+    <div class="panel">
+        <div class="section-heading">
+            <div>
+                <span class="heading-icon">▦</span>
+                <h2>Monthly Report</h2>
+            </div>
+        </div>
+
+        <p>Select a month to view your financial report.</p>
+
+        <div class="report-month-wrapper">
+    <input type="month" id="reportMonth">
+    <span class="month-arrow">⌄</span>
+</div>
+
+        <div class="report-summary">
+            <div>
+                <h3>Total Income</h3>
+                <p id="reportIncome">¥0</p>
+            </div>
+
+            <div>
+                <h3>Total Expenses</h3>
+                <p id="reportExpenses">¥0</p>
+            </div>
+
+            <div>
+                <h3>Net Balance</h3>
+                <p id="reportBalance">¥0</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- YEARLY FINANCIAL OVERVIEW -->
+    <div class="panel yearly-report">
+
+        <div class="section-heading">
+            <div>
+                <span class="heading-icon">▦</span>
+                <h2>Yearly Financial Overview</h2>
+            </div>
+        </div>
+
+        <p>Review your financial performance throughout the year.</p>
+
+        <div class="year-selector-wrapper">
+            <label for="reportYear">Select Year</label>
+            <select id="reportYear"></select>
+        </div>
+
+        <!-- YEARLY SUMMARY -->
+        <div class="year-summary">
+            <div>
+                <h3>Total Income</h3>
+                <p id="yearIncome">¥0</p>
+            </div>
+
+            <div>
+                <h3>Total Expenses</h3>
+                <p id="yearExpenses">¥0</p>
+            </div>
+
+            <div>
+                <h3>Net Balance</h3>
+                <p id="yearBalance">¥0</p>
+            </div>
+
+            <div>
+                <h3>Transactions</h3>
+                <p id="yearCount">0</p>
+            </div>
+        </div>
+
+        <!-- MONTHLY COMPARISON -->
+       <div class="year-chart-section">
+    <h3>Monthly Income vs Expenses</h3>
+
+    <div class="year-line-chart-wrapper">
+        <div id="yearChart"></div>
+    </div>
+
+    <div class="year-chart-legend">
+        <span><i class="income-dot"></i> Income</span>
+        <span><i class="expense-dot"></i> Expenses</span>
+    </div>
+</div>
+
+        <!-- BEST AND WORST MONTH -->
+        <div class="year-highlights">
+            <div>
+                <h3>Best Month</h3>
+                <p id="bestMonth">-</p>
+            </div>
+
+            <div>
+                <h3>Worst Month</h3>
+                <p id="worstMonth">-</p>
+            </div>
+        </div>
+
+        <!-- MONTHLY BREAKDOWN -->
+        <div class="year-breakdown-section">
+            <h3>Monthly Breakdown</h3>
+
+            <div class="year-table-wrapper">
+                <table class="year-breakdown-table">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Income</th>
+                            <th>Expenses</th>
+                            <th>Balance</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="yearBreakdown"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+        <footer>
+        Made with ♡ for your everyday little moments
+    </footer>
+
+    </div>
+    
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
