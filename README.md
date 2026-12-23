@@ -32,4 +32,5 @@ https://daily-spend-qilasproject2212.netlify.app
 - `script.js` – Application logic and database operations
 
 ## Author
-DailySpend Academic Project
+DailySpend-Aqila NF
+
